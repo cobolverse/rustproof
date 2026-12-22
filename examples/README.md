@@ -22,3 +22,25 @@ this one.
 
 `make examples` puts the saved answers through every check again and rewrites
 `report.json` and `corpus.json`. It never calls a model.
+
+## A live run
+
+`loan/live/` is `loan.cbl` again, translated on 2026-12-22 by Claude Code
+2.1.337 through `claude -p --safe-mode --tools ""`, with its default model.
+It took three rounds:
+
+1. The interest came out ten times too small. The fuzzer noticed at the third
+   input and sent back three reduced cases.
+2. That was fixed. clippy sent back one line.
+3. Same behaviour on all 2,000 inputs, with 34 of 40 planted mistakes caught.
+
+The three answers took 70 seconds together. Claude Code was signed in on a
+machine without COBOL, so its prompts and answers were carried between that
+machine and the one doing the fuzzing, and compared by hash. rustproof saw
+the same command and the same text it would have on one machine.
+
+Check it again:
+
+```sh
+python3 -m rustproof modernize examples/loan/loan.cbl --replay examples/loan/live/rounds -o /tmp/loan --mutants 100
+```

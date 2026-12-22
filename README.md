@@ -79,8 +79,10 @@ differences but thin evidence.
 - **It runs code a model wrote.** The code check refuses network access,
   starting programs and deleting files, but it is a tripwire, not a sandbox.
   Use a container for COBOL you don't trust.
-- The API and Claude Code routes have been tested against stand-ins, not in a
-  paid run. The five [examples](examples/) came from a Claude Code session.
+- Live use is young. Claude Code has translated one program live
+  ([loan](examples/README.md#a-live-run)); the API route has only been tested
+  against a stand-in server. The five [examples](examples/) came from a Claude
+  Code session.
 
 ## Work on it
 
