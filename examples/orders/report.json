@@ -1,0 +1,47 @@
+{
+ "program": "ORDERS",
+ "cobol_sha256": "f15c5569654d22889721f73a78e10089cafb11cff19ea0bf1caf2f2f140f1a29",
+ "rust_sha256": "11363591eff3b4034bf58be7d5e90d81ad720f0073724ff4a05969bd32f20de8",
+ "tools": {
+  "cobc": "cobc (GnuCOBOL) 3.2.0",
+  "rustc": "rustc 1.93.1 (01f6ddf75 2026-02-11) (built from a source tarball)"
+ },
+ "seed": 1,
+ "cases": {
+  "tried": 2000,
+  "compared": 2000,
+  "excluded": {}
+ },
+ "statements": {
+  "total": 54,
+  "reached": 54,
+  "missed": []
+ },
+ "rust": {
+  "lines": 127,
+  "functions": 11,
+  "longest_function": 27
+ },
+ "mismatches": [],
+ "planted_mistakes": {
+  "total": 41,
+  "caught": 39,
+  "missed": [
+   {
+    "line": 109,
+    "before": "IF DIGITS-SEEN > 0 AND DIGITS-SEEN < 5",
+    "after": "IF DIGITS-SEEN >= 0 AND DIGITS-SEEN < 5"
+   },
+   {
+    "line": 117,
+    "before": "WHEN 10 THRU 99   MOVE 5  TO DISCOUNT-PCT",
+    "after": "WHEN 10 THRU 100   MOVE 5  TO DISCOUNT-PCT"
+   }
+  ]
+ },
+ "verdict": "match",
+ "seconds": 26.2,
+ "rounds": [
+  "match"
+ ]
+}

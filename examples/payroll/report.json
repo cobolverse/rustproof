@@ -1,0 +1,66 @@
+{
+ "program": "PAYROLL",
+ "cobol_sha256": "2f90d3efd93d93f727deb736c39add1cf480433edb8e3f8e363a0c8dcc2d089a",
+ "rust_sha256": "f6e56f5c1d5264c600154e26551e8fbc33a4272ea9d90967b2ece5a205b3ab40",
+ "tools": {
+  "cobc": "cobc (GnuCOBOL) 3.2.0",
+  "rustc": "rustc 1.93.1 (01f6ddf75 2026-02-11) (built from a source tarball)"
+ },
+ "seed": 1,
+ "cases": {
+  "tried": 2000,
+  "compared": 1974,
+  "excluded": {
+   "the original stops with a runtime error under cobc -debug: 'EMP-RATE' not numeric": 17,
+   "the original stops with a runtime error under cobc -debug: 'EMP-HOURS' not numeric": 9
+  }
+ },
+ "statements": {
+  "total": 44,
+  "reached": 44,
+  "missed": []
+ },
+ "rust": {
+  "lines": 117,
+  "functions": 9,
+  "longest_function": 24
+ },
+ "mismatches": [],
+ "planted_mistakes": {
+  "total": 38,
+  "caught": 33,
+  "missed": [
+   {
+    "line": 77,
+    "before": "ADD 1 TO WS-BAD-COUNT",
+    "after": "ADD 2 TO WS-BAD-COUNT"
+   },
+   {
+    "line": 85,
+    "before": "IF EMP-HOURS > 40",
+    "after": "IF EMP-HOURS >= 40"
+   },
+   {
+    "line": 95,
+    "before": "WHEN WS-GROSS <= 200",
+    "after": "WHEN WS-GROSS < 200"
+   },
+   {
+    "line": 97,
+    "before": "WHEN WS-GROSS <= 1000",
+    "after": "WHEN WS-GROSS < 1000"
+   },
+   {
+    "line": 97,
+    "before": "WHEN WS-GROSS <= 1000",
+    "after": "WHEN WS-GROSS <= 1001"
+   }
+  ]
+ },
+ "verdict": "match",
+ "seconds": 29.7,
+ "rounds": [
+  "rejected",
+  "match"
+ ]
+}

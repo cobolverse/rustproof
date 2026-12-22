@@ -1,0 +1,37 @@
+{
+ "program": "DATECHK",
+ "cobol_sha256": "82aedc8fe1da0167f806affee98ae105d8676fc75c0d6f427d3e536ce2fbea7c",
+ "rust_sha256": "f78c9240d066dbe8c3269215cfeba977564aad2b91268b1642bd31b782851d07",
+ "tools": {
+  "cobc": "cobc (GnuCOBOL) 3.2.0",
+  "rustc": "rustc 1.93.1 (01f6ddf75 2026-02-11) (built from a source tarball)"
+ },
+ "seed": 1,
+ "cases": {
+  "tried": 2000,
+  "compared": 2000,
+  "excluded": {}
+ },
+ "statements": {
+  "total": 48,
+  "reached": 48,
+  "missed": []
+ },
+ "rust": {
+  "lines": 72,
+  "functions": 6,
+  "longest_function": 23
+ },
+ "mismatches": [],
+ "planted_mistakes": {
+  "total": 60,
+  "caught": 60,
+  "missed": []
+ },
+ "verdict": "match",
+ "seconds": 25.9,
+ "rounds": [
+  "rejected",
+  "match"
+ ]
+}

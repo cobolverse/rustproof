@@ -1,0 +1,68 @@
+{
+ "program": "LOAN",
+ "cobol_sha256": "bb5c75e48ae5932c29fadfa2217240370b4930c03bd67a68eae0a60f82a8f650",
+ "rust_sha256": "ca2e1d3c5b70f054b29a9698ce9e84f99cd82ce19455e5c1d776e237dd27c41e",
+ "tools": {
+  "cobc": "cobc (GnuCOBOL) 3.2.0",
+  "rustc": "rustc 1.93.1 (01f6ddf75 2026-02-11) (built from a source tarball)"
+ },
+ "seed": 1,
+ "cases": {
+  "tried": 2000,
+  "compared": 2000,
+  "excluded": {}
+ },
+ "statements": {
+  "total": 42,
+  "reached": 42,
+  "missed": []
+ },
+ "rust": {
+  "lines": 87,
+  "functions": 7,
+  "longest_function": 26
+ },
+ "mismatches": [],
+ "planted_mistakes": {
+  "total": 40,
+  "caught": 34,
+  "missed": [
+   {
+    "line": 46,
+    "before": "COMPUTE INTEREST ROUNDED = BALANCE * MONTH-RATE",
+    "after": "COMPUTE INTEREST = BALANCE * MONTH-RATE"
+   },
+   {
+    "line": 47,
+    "before": "IF PAYMENT NOT > INTEREST",
+    "after": "IF PAYMENT NOT >= INTEREST"
+   },
+   {
+    "line": 54,
+    "before": "IF BALANCE > ZERO",
+    "after": "IF BALANCE > 1"
+   },
+   {
+    "line": 72,
+    "before": "IF PRINCIPAL-PART > BALANCE",
+    "after": "IF PRINCIPAL-PART >= BALANCE"
+   },
+   {
+    "line": 78,
+    "before": "IF MONTH-NO < 13 OR FUNCTION MOD (MONTH-NO 12) = 1",
+    "after": "IF MONTH-NO <= 13 OR FUNCTION MOD (MONTH-NO 12) = 1"
+   },
+   {
+    "line": 78,
+    "before": "IF MONTH-NO < 13 OR FUNCTION MOD (MONTH-NO 12) = 1",
+    "after": "IF MONTH-NO < 14 OR FUNCTION MOD (MONTH-NO 12) = 1"
+   }
+  ]
+ },
+ "verdict": "match",
+ "seconds": 18.4,
+ "rounds": [
+  "mismatch",
+  "match"
+ ]
+}

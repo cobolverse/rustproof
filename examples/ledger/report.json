@@ -1,0 +1,44 @@
+{
+ "program": "LEDGER",
+ "cobol_sha256": "db1f2ff71339ebad63e1cd98f96d9980ca19a93abd0eefe54831b5dfcf93297e",
+ "rust_sha256": "2fc3d28c8a28e7f0839fc031940fcbdf0697195f59acc1e6d669c5bf2aba0eb3",
+ "tools": {
+  "cobc": "cobc (GnuCOBOL) 3.2.0",
+  "rustc": "rustc 1.93.1 (01f6ddf75 2026-02-11) (built from a source tarball)"
+ },
+ "seed": 1,
+ "cases": {
+  "tried": 2000,
+  "compared": 1988,
+  "excluded": {
+   "the original stops with a runtime error under cobc -debug: 'TR-AMOUNT' not numeric": 12
+  }
+ },
+ "statements": {
+  "total": 50,
+  "reached": 50,
+  "missed": []
+ },
+ "rust": {
+  "lines": 128,
+  "functions": 8,
+  "longest_function": 28
+ },
+ "mismatches": [],
+ "planted_mistakes": {
+  "total": 30,
+  "caught": 29,
+  "missed": [
+   {
+    "line": 105,
+    "before": "IF WS-FEE < 2.50 MOVE 2.50 TO WS-FEE.",
+    "after": "IF WS-FEE <= 2.50 MOVE 2.50 TO WS-FEE."
+   }
+  ]
+ },
+ "verdict": "match",
+ "seconds": 26.5,
+ "rounds": [
+  "match"
+ ]
+}
