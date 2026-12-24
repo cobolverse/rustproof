@@ -1,0 +1,7 @@
+# customer,product,quantity,coupon
+Ada Lovelace,GEAR,3
+Grace Hopper,BOLT,500,TENOFF
+Charles Babbage,VISE,1
+Ada Lovelace,lamp,12,tenoff
+
+Jean Sammet,GEAR,40

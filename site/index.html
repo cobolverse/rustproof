@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rustproof: COBOL to readable Rust, checked by fuzzing</title>
+<meta name="description" content="Claude turns COBOL into readable Rust, and differential fuzzing checks that it behaves like the original.">
+<meta property="og:title" content="rustproof">
+<meta property="og:description" content="Claude turns COBOL into readable Rust, and differential fuzzing checks that it behaves like the original.">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="name" href="./">rustproof</a>
+  <nav>
+    <a href="#checks">How it checks</a>
+    <a href="#limits">Limits</a>
+    <a href="#use">Use it</a>
+    <a href="https://github.com/cobolverse/rustproof">GitHub</a>
+  </nav>
+</header>
+<main>
+  <section class="intro">
+    <h1>COBOL in. Rust you’d want to keep. Then thousands of attempts to prove it wrong.</h1>
+    <p>Claude rewrites a COBOL program as ordinary Rust. rustproof runs both on the same generated
+    inputs, and every difference goes back to Claude until there are none left to find.</p>
+  </section>
+
+  <section aria-label="Examples">
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div id="panel" role="tabpanel" tabindex="0">
+      <dl class="result" id="result"></dl>
+      <div class="rounds" id="rounds"></div>
+      <div id="said"></div>
+      <div class="pair">
+        <figure>
+          <figcaption id="cobol-name"></figcaption>
+          <div class="listing" id="cobol" tabindex="0"></div>
+        </figure>
+        <figure>
+          <figcaption id="rust-name"></figcaption>
+          <div class="code" id="rust" tabindex="0"></div>
+        </figure>
+      </div>
+      <p class="legend" id="legend"></p>
+    </div>
+    <noscript><p>The examples need JavaScript. They are also <a href="https://github.com/cobolverse/rustproof/tree/main/examples">in the repository</a>.</p></noscript>
+  </section>
+
+  <section id="checks" class="prose">
+    <h2>How it checks</h2>
+    <h3>Inputs come from the program itself</h3>
+    <p>rustproof reads the record layouts, level 88 values and every number the COBOL compares with.
+    It fills files with values near those, piles up large amounts until totals overflow, and builds on
+    any input that reaches a new statement.</p>
+    <h3>GnuCOBOL decides what is right</h3>
+    <p>Output, exit code and written files have to match byte for byte. Where the original itself goes
+    wrong, such as arithmetic on a field of spaces, the input is set aside and counted.</p>
+    <h3>A difference is cut down before Claude sees it</h3>
+    <p>A sixty-record file that fails becomes the one or two records that matter, with both outputs side by side.</p>
+    <h3>Then it checks the checking</h3>
+    <p>rustproof plants small mistakes in the original, like <code>&gt;</code> for <code>&gt;=</code> or a lost
+    <code>ROUNDED</code>, and counts how many the same inputs expose. If too few are caught, the result is
+    “thin evidence”, not a match.</p>
+  </section>
+
+  <section id="limits" class="prose">
+    <h2>What a match doesn’t mean</h2>
+    <p>Fuzzing finds differences. It can’t show there are none. Read the mistakes that went unnoticed:
+    some change nothing you could see, and the rest mark where a sample input of your own would help.</p>
+    <p>rustproof handles whole programs that read sequential files or <code>ACCEPT</code> answers.
+    It refuses subprograms, <code>CALL</code>, indexed files, screens, embedded SQL and anything that reads the clock,
+    and says so.</p>
+    <p>Claude Opus 5.6 wrote the five translations above in a Claude Code session. Each site build runs its saved answers through every check again.</p>
+  </section>
+
+  <section id="use" class="prose">
+    <h2>Use it</h2>
+    <p>You need Python, Rust, GnuCOBOL 3.2 and <a href="https://github.com/cobolverse/cobfront">cobfront</a>.</p>
+    <pre><code>git clone https://github.com/cobolverse/rustproof &amp;&amp; cd rustproof
+make deps
+
+# with your Claude Code plan
+python3 -m rustproof modernize PAYROLL.cbl -o out --claude-code
+
+# with the Claude API, never spending more than two dollars
+python3 -m rustproof modernize PAYROLL.cbl -o out --max-usd 2
+
+# or check Rust you already have, free
+python3 -m rustproof verify PAYROLL.cbl payroll.rs</code></pre>
+  </section>
+</main>
+<footer>
+  <p>Part of the <a href="https://cobolverse.github.io/">Cobolverse</a>. MIT license. <span id="tools"></span></p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
